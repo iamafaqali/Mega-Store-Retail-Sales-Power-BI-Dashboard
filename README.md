@@ -2,7 +2,8 @@
 
 An end-to-end Power BI project analyzing retail sales performance, product profitability, store/region comparisons, and customer behavior using a star-schema data model with 5,000+ transactions.
 
-![Executive Overview](Screenshots/Executive-Overview.png)
+![Power BI](https://img.shields.io/badge/Power%20BI-F2C811?style=flat&logo=powerbi&logoColor=black)
+![Status](https://img.shields.io/badge/status-complete-brightgreen)
 
 ---
 
