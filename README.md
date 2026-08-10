@@ -30,36 +30,23 @@ The dataset follows a **star schema** with one fact table and three dimension ta
 
 | Table | Rows | Description |
 |---|---|---|
-| `Transactions` (Fact) | 5,000+ | TransactionID, Date, CustomerID, ProductID, StoreID, Quantity, Discount, PaymentMethod |
-| `Dim_Customers` | 200 | CustomerID, FirstName, LastName, Gender, BirthDate, City, JoinDate |
-| `Dim_Products` | 50 | ProductID, ProductName, Category, SubCategory, UnitPrice, CostPrice |
-| `Dim_Stores` | 5 | StoreID, StoreName, City, Region |
+| `Transactions`  | 5,000+ | TransactionID, Date, CustomerID, ProductID, StoreID, Quantity, Discount, PaymentMethod |
+| `Customers` | 200 | CustomerID, FirstName, LastName, Gender, BirthDate, City, JoinDate |
+| `Products` | 50 | ProductID, ProductName, Category, SubCategory, UnitPrice, CostPrice |
+| `Stores` | 5 | StoreID, StoreName, City, Region |
 
-**Data Model:**
 
 ```
-        Dim_Customers
-              │
-Dim_Products ─┼─ Transactions (Fact) ─┼─ Date Table
-              │
-        Dim_Stores
-```
 
-All dimension tables connect to the Transactions fact table via one-to-many relationships (single-direction filtering).
-
----
 
 ## 🧮 Key DAX Measures
 
 A selection of core measures built for this project:
 
 ```DAX
-Line Profit = 
-(
-    RELATED(Products[UnitPrice]) * (1 - Transactions[Discount]) 
-    - RELATED(Products[CostPrice])
-) 
-* Transactions[Quantity]
+Line Revenue = RELATED(Products[UnitPrice])*Transactions[Quantity]*(1-Transactions[Discount])
+
+Line Profit = (RELATED(Products[UnitPrice])*(1-Transactions[Discount])-RELATED(Products[CostPrice]))*Transactions[Quantity]
 
 Total Sales = SUM(Transactions[Line Revenue])
 
@@ -67,26 +54,19 @@ Total Profit = SUM(Transactions[Line Profit])
 
 Profit Margin % = DIVIDE([Total Profit], [Total Sales], 0)
 
-AOV = DIVIDE([Total Sales], [Total Transactions], 0)
+Avg Order Val = DIVIDE([Total Sales],[Total Transections],0)
 
-YoY Growth % = 
-DIVIDE(
-    [Total Sales] - CALCULATE([Total Sales], SAMEPERIODLASTYEAR('DateTable'[Date])),
-    CALCULATE([Total Sales], SAMEPERIODLASTYEAR('DateTable'[Date])),
-    0
-)
+Sales PY = CALCULATE([Total Sales],SAMEPERIODLASTYEAR('Calender'[Date]))
+
+YoY Growth % = DIVIDE([Total Sales] - [Sales PY],[Sales PY],0)
 ```
-
-> **Note:** Discount is correctly applied only to selling price, not cost price — a key modeling detail validated during development to avoid overstating profit.
-
----
 
 ## 📑 Dashboard Pages
 
 ### 1. Executive Overview
 KPI summary (Sales, Profit, Transactions, Margin), sales trend over time, top products, category/sub-category breakdown, and monthly performance vs. goals.
 
-![Executive Overview](screenshots/executive_overview.png)
+![Executive Overview](screenshots/executive-overview.png)
 
 ### 2. Product Profitability
 Category and sub-category profit breakdown, top/bottom 10 products by profit, and a margin-vs-volume scatter analysis to identify high-value vs. underperforming products.
