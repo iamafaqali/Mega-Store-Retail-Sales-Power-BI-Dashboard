@@ -2,7 +2,7 @@
 
 An end-to-end Power BI project analyzing retail sales performance, product profitability, store/region comparisons, and customer behavior using a star-schema data model with 5,000+ transactions.
 
-![Executive Overview](screenshots/executive_overview.png)
+![Executive Overview](Screenshots/Executive-Overview.png)
 
 ---
 
@@ -36,14 +36,15 @@ The dataset follows a **star schema** with one fact table and three dimension ta
 | `Stores` | 5 | StoreID, StoreName, City, Region |
 
 
-```
-
+---
 
 ## 🧮 Key DAX Measures
 
 A selection of core measures built for this project:
 
-```DAX
+DAX
+
+```
 Line Revenue = RELATED(Products[UnitPrice])*Transactions[Quantity]*(1-Transactions[Discount])
 
 Line Profit = (RELATED(Products[UnitPrice])*(1-Transactions[Discount])-RELATED(Products[CostPrice]))*Transactions[Quantity]
@@ -66,22 +67,22 @@ YoY Growth % = DIVIDE([Total Sales] - [Sales PY],[Sales PY],0)
 ### 1. Executive Overview
 KPI summary (Sales, Profit, Transactions, Margin), sales trend over time, top products, category/sub-category breakdown, and monthly performance vs. goals.
 
-![Executive Overview](screenshots/executive-overview.png)
+![Executive Overview](Screenshots/Executive-Overview.png)
 
 ### 2. Product Profitability
 Category and sub-category profit breakdown, top/bottom 10 products by profit, and a margin-vs-volume scatter analysis to identify high-value vs. underperforming products.
 
-![Product Profitability](screenshots/product_profitability.png)
+![Product Profitability](Screenshots/Product-Profitability.png)
 
 ### 3. Store & Region Performance
 Store and regional sales comparison, city-level performance table with YoY comparison, and a geographic map view.
 
-![Store & Region Performance](screenshots/store_region_performance.png)
+![Store & Region Performance](Screenshots/Store-%26-Region-Performance.png)
 
 ### 4. Customer Insights
 Demographic breakdown (age, gender), top cities by sales, repeat customer rate, and a customer loyalty table ranked by sales.
 
-![Customer Insights](screenshots/customer_insights.png)
+![Customer Insights](Screenshots/Customer-Insights.png)
 
 ---
 
@@ -129,18 +130,32 @@ Demographic breakdown (age, gender), top cities by sales, repeat customer rate, 
 
 ```
 ├── README.md
-├── retail_sales_dashboard.pbix
-├── dataset/
-│   └── retail_sales_dataset.xlsx
+├── MegaStore_Retail_Sales.pbix
+├── retail_sales_dataset.xlsx
+├── Logo-image.png
 └── screenshots/
-    ├── executive_overview.png
-    ├── product_profitability.png
-    ├── store_region_performance.png
-    └── customer_insights.png
+    ├── Executive-Overview.png
+    ├── Product-Profitability.png
+    ├── Store-&-Region-Performance.png
+    └── Customer-Insights.png
 ```
+
+
+## 🚀 Getting Started
+
+Download the **Power BI** project file and open it in **Power BI Desktop** to explore the dashboard.
+
+📊 **[Power BI Dashboard (MegaStore_Retail_Sales.pbix)](MegaStore_Retail_Sales.pbix)**
 
 ---
 
 ## 👤 Author
 
-Built by Afaq as a Power BI portfolio project to practice data modeling, DAX, and dashboard storytelling using a simulated retail dataset.
+**Afaq** — Data Analytics enthusiast, transitioning career focus into Excel & Power BI.
+Connect on [LinkedIn](https://www.linkedin.com/in/iamafaqali)
+
+---
+
+## 📄 License
+
+This project is shared for learning and portfolio purposes. Feel free to use the structure and ideas as inspiration for your own Power BI projects.
