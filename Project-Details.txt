@@ -1,0 +1,22 @@
+Dataset Description – Retail Sales & Customer Insights
+This dataset simulates a retail business environment, capturing customer purchases across multiple stores and product categories.
+It is designed for practising data modelling, DAX calculations, and dashboard creation in Power BI.
+The dataset is realistic enough to demonstrate business insights such as 
+	1. sales performance, 
+	2. customer demographics, 
+	3. product profitability, 
+	4. store comparisons.
+
+Business Questions You Can Answer
+	Which products and categories drive the most sales and profit?
+	What is the trend of sales over time (monthly/quarterly/yearly)?
+	Which stores or regions perform best?
+	How do customer demographics (age, gender, city) influence sales?
+	What is the average order value and customer lifetime value?
+	How do discounts affect revenue?
+
+Key Features
+	4 Tables with realistic business relationships (star schema).
+	5,000+ transactions for meaningful trend analysis.
+	Rich enough to showcase calculated columns (Age, Tenure, Profit) and measures (Sales, Profit, AOV, YOY Growth).
+	Suitable for building interactive dashboards in Power BI.
